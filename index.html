@@ -1,0 +1,108 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"></head><body>
+<title>Python тізім тесті</title>
+<meta name="claude:search" content="Python тізімдері мен циклдері бойынша 25 сұрақтан тұратын тест. Әр сұрақта код берілген, оқушы төрт жауаптың бірін таңдайды. Тест соңында ұпай мен дұрыс жауаптар шығады. Ықшам, ашық және қараңғы тақырыпты бет.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  /* layout: one centered column, one question per screen, results as a review list */
+  --bg:#f6f7f4; --fg:#1d2420; --muted:#5d6a63; --card:#ffffff; --line:#d9dfd9;
+  --accent:#1f6f5c; --accent-fg:#ffffff; --code-bg:#eef1ec;
+  --good:#1b7a43; --good-bg:#e3f3e8; --bad:#b3261e; --bad-bg:#fbe7e5;
+  --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111613; --fg:#e6ece7; --muted:#9aa89f; --card:#1a211d; --line:#2d3731;
+  --accent:#4fb89a; --accent-fg:#08130e; --code-bg:#0e1310;
+  --good:#6fd195; --good-bg:#16301f; --bad:#ff8a80; --bad-bg:#3a1c19; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111613; --fg:#e6ece7; --muted:#9aa89f; --card:#1a211d; --line:#2d3731;
+  --accent:#4fb89a; --accent-fg:#08130e; --code-bg:#0e1310;
+  --good:#6fd195; --good-bg:#16301f; --bad:#ff8a80; --bad-bg:#3a1c19; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);margin:0;
+  padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:720px;margin:0 auto;min-width:0}
+h1{font-size:1.6rem;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-size:1.15rem;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+label{display:block;font-weight:500;margin-bottom:6px}
+input[type=text]{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:10px 18px;font-weight:600}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:8px;font-size:.9rem;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+pre{margin:0 0 16px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:14px;font:14px/1.55 var(--mono);overflow-x:auto;tab-size:4}
+.opts{display:grid;gap:8px;margin-bottom:16px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-width:0;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.opt b{font-family:var(--mono);color:var(--accent);flex:none}
+.opt span{overflow-wrap:anywhere;font-family:var(--mono);font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--card)}
+.nav{display:flex;justify-content:space-between;gap:12px}
+.score{font-size:2.6rem;font-weight:600;line-height:1.1;margin:4px 0 4px}
+.rev{display:grid;gap:12px;margin-top:20px}
+.item{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px;min-width:0}
+.item h3{font-size:1rem;margin:0 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:.78rem;font-weight:600;border-radius:99px;padding:2px 10px}
+.tag.ok{background:var(--good-bg);color:var(--good)}
+.tag.no{background:var(--bad-bg);color:var(--bad)}
+.ans{font-family:var(--mono);font-size:14px;margin:0 0 4px;overflow-wrap:anywhere}
+.ans.g{color:var(--good)} .ans.r{color:var(--bad)}
+.item pre{margin-bottom:10px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.chip{border:1px solid var(--line);border-radius:6px;padding:2px 9px;font:13px var(--mono)}
+.chip.ok{background:var(--good-bg);color:var(--good);border-color:transparent}
+.chip.no{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<main id="app"></main>
+<script>
+var V=[{t:"1-нұсқа",q:[{"code": "a = [6, 3, 9, 2]\nfor i in range(len(a)):\n    if a[i] % 3 == 0:\n        a.append(a[i] // 3)\nprint(a)", "opts": ["[7, 3, 9, 2, 2, 1, 3]", "[6, 3, 9, 2, 2, 1, 5]", "[6, 4, 9, 2, 2, 1, 3]", "[6, 3, 9, 2, 2, 1, 3]"], "ans": 3}, {"code": "a = [1, 2, 3, 4, 5]\nb = []\nfor x in a:\n    b.insert(0, x * x)\nprint(b)", "opts": ["[25, 16, 8, 4, 1]", "[25, 16, 11, 4, 1]", "[25, 16, 9, 4, 3]", "[25, 16, 9, 4, 1]"], "ans": 3}, {"code": "a = [7, 4, 9, 4, 1]\nwhile 4 in a:\n    a.remove(4)\nprint(a, len(a))", "opts": ["[7, 9, 1] 2", "[7, 19, 1] 3", "[7, 9, 1] 3", "[8, 9, 1] 3"], "ans": 2}, {"code": "a = [2, 5, 8]\nfor i in range(3):\n    a.append(a.pop(0) + 1)\nprint(a)", "opts": ["[3, 7, 9]", "[3, 8, 9]", "[3, 6, 9]", "[13, 6, 9]"], "ans": 2}, {"code": "a = [10, 20, 30, 40]\ns = 0\nfor x in a:\n    if x > 15:\n        s = s + x\n        a.remove(x)\nprint(s, a)", "opts": ["60 [9, 30]", "60 [30, 10]", "10 [60, 30]", "60 [10, 30]"], "ans": 3}, {"code": "a = [3, 8, 1, 9, 4]\nm = a[0]\nfor i in range(1, len(a)):\n    if a[i] > m:\n        m = a[i]\na.remove(m)\na.insert(0, m)\nprint(a)", "opts": ["[8, 3, 8, 1, 4]", "[9, 3, 8, 1, 4]", "[3, 9, 8, 1, 4]", "[9, 3, 8, 1, 3]"], "ans": 1}, {"code": "a = []\ni = 1\nwhile len(a) < 5:\n    if i % 3 != 0:\n        a.append(i)\n    i = i + 1\nprint(a, i)", "opts": ["[1, 2, 6, 5, 7] 8", "[1, 2, 4, 15, 7] 8", "[1, 2, 4, 5, 7] 8", "[1, 2, 5, 4, 7] 8"], "ans": 2}, {"code": "a = [4, 6, 2]\nb = [1, 3]\nfor x in b:\n    a.insert(x, x * 10)\nprint(a)", "opts": ["[4, 10, 8, 30, 2]", "[4, 10, 6, 30, 2]", "[4, 10, 6, 30, 1]", "[14, 10, 6, 30, 2]"], "ans": 1}, {"code": "a = [5, 1, 4, 2, 3]\nb = []\nwhile a:\n    m = min(a)\n    a.remove(m)\n    b.append(m * 2)\nprint(b)", "opts": ["[2, 4, 6, 8, 10]", "[2, 4, 6, 8, 9]", "[2, 4, 8, 6, 10]", "[2, 4, 6, 10, 10]"], "ans": 0}, {"code": "a = [1, 2, 3, 4, 5, 6]\nfor i in range(3):\n    a.pop(i)\nprint(a)", "opts": ["[4, 2, 6]", "[2, 5, 6]", "[2, 4, 6]", "[2, 6, 6]"], "ans": 2}, {"code": "a = [9, 7, 5]\nb = a\nfor i in range(3):\n    b[i] = b[i] - i\nprint(a)", "opts": ["[9, 6, 3]", "[8, 6, 3]", "[9, 6, 2]", "[11, 6, 3]"], "ans": 0}, {"code": "a = [2, 4, 6, 8, 10]\nc = 0\nfor i in range(len(a)):\n    if a[i] > 5:\n        c = c + 1\n        a[i] = 0\nprint(c, a)", "opts": ["3 [12, 4, 0, 0, 0]", "3 [2, 4, 0, 2, 0]", "3 [1, 4, 0, 0, 0]", "3 [2, 4, 0, 0, 0]"], "ans": 3}, {"code": "a = [1, 3, 5]\nb = [2, 4, 6]\nc = []\nfor i in range(3):\n    c.append(a[i])\n    c.append(b[i])\nprint(c)", "opts": ["[1, 2, 3, 4, 5, 6]", "[1, 2, 3, 4, 5, 7]", "[1, 2, 13, 4, 5, 6]", "[1, 2, 3, 4, 5, 5]"], "ans": 0}, {"code": "a = [8, 3, 6, 1]\nfor i in range(len(a)):\n    for j in range(i + 1, len(a)):\n        if a[j] < a[i]:\n            a[i], a[j] = a[j], a[i]\n    if i == 1:\n        break\nprint(a)", "opts": ["[1, 3, 8, 5]", "[1, 3, 8, 6]", "[3, 3, 8, 6]", "[1, 3, 10, 6]"], "ans": 1}, {"code": "a = [3, 6, 9, 12, 15]\nwhile len(a) > 2:\n    a.pop(0)\n    a.pop()\nprint(a)", "opts": ["[11]", "[10]", "[19]", "[9]"], "ans": 3}, {"code": "a = [5, 5, 5, 1]\nk = 0\nfor x in a:\n    if x == 5:\n        k = k + 1\n        a.append(0)\n    if k == 3:\n        break\nprint(k, a)", "opts": ["3 [5, 7, 5, 1, 0, 0, 0]", "3 [5, 6, 5, 1, 0, 0, 0]", "3 [5, 5, 5, 1, 0, 0, 0]", "3 [7, 5, 5, 1, 0, 0, 0]"], "ans": 2}, {"code": "a = [1, 2, 3, 4]\nb = a[:2]\nc = a[2:]\nc.extend(b)\nc.reverse()\nprint(c)", "opts": ["[2, 2, 4, 3]", "[2, 1, 4, 4]", "[2, 1, 4, 3]", "[2, 1, 4, 5]"], "ans": 2}, {"code": "a = [4, 8, 12]\nfor x in a:\n    if x % 8 == 0:\n        a.insert(0, x // 8)\n        break\nprint(a)", "opts": ["[11, 4, 8, 12]", "[1, 14, 8, 12]", "[1, 4, 8, 12]", "[1, 4, 10, 12]"], "ans": 2}, {"code": "a = [3, 1, 2]\nr = []\nfor i in range(len(a)):\n    r.append(sum(a[:i + 1]))\nprint(r)", "opts": ["[3, 4, 8]", "[3, 3, 6]", "[2, 4, 6]", "[3, 4, 6]"], "ans": 3}, {"code": "a = [10, 9, 8, 7, 6]\nfor i in range(0, 5, 2):\n    a[i] = a[i] // 2\nprint(a)", "opts": ["[5, 9, 4, 7, 3]", "[5, 9, 4, 7, 2]", "[5, 9, 7, 4, 3]", "[4, 9, 4, 7, 3]"], "ans": 0}, {"code": "a = [2, 7, 1, 8]\nmx = 0\nfor i in range(len(a)):\n    if a[i] > a[mx]:\n        mx = i\na.append(a.pop(mx))\na.insert(0, a.pop(-2))\nprint(a)", "opts": ["[1, 2, 7, 8]", "[3, 2, 7, 8]", "[1, 12, 7, 8]", "[1, 2, 7, 18]"], "ans": 0}, {"code": "a = [1, 2, 3, 4, 5]\nb = []\nfor x in a:\n    if x % 2 == 0:\n        b.extend([x, x])\n    else:\n        b.append(x)\nprint(b, len(b))", "opts": ["[1, 2, 2, 3, 4, 14, 5] 7", "[1, 2, 2, 3, 4, 5, 4] 7", "[1, 2, 2, 3, 4, 4, 5] 8", "[1, 2, 2, 3, 4, 4, 5] 7"], "ans": 3}, {"code": "a = [6, 2, 6, 2, 6]\nwhile a.count(6) > 1:\n    a.remove(6)\n    a.append(0)\nprint(a)", "opts": ["[2, 2, 6, 0, 0]", "[2, 2, 8, 0, 0]", "[2, 12, 6, 0, 0]", "[2, 6, 2, 0, 0]"], "ans": 0}, {"code": "a = [5, 6, 7]\nb = []\nfor i in range(len(a)):\n    b.append(a[-1 - i] - i)\nprint(b)", "opts": ["[6, 5, 3]", "[7, 5, 3]", "[7, 6, 3]", "[7, 3, 5]"], "ans": 1}, {"code": "a = [3, 4]\nfor i in range(3):\n    a.append(a[-1] * 2 - a[-2])\nprint(a)", "opts": ["[3, 4, 5, 6, 6]", "[3, 4, 5, 6, 7]", "[3, 4, 5, 16, 7]", "[13, 4, 5, 6, 7]"], "ans": 1}]},{t:"2-нұсқа",q:[{"code": "a = [5, 2, 8, 1]\nb = a[:]\nb.append(b.pop(0))\na.insert(0, a.pop())\nprint(a, b)", "opts": ["[1, 5, 12, 8] [2, 8, 1, 5]", "[1, 5, 2, 8] [2, 8, 1, 5]", "[1, 5, 2, 7] [2, 8, 1, 5]", "[1, 5, 2, 8] [2, 8, 5, 1]"], "ans": 1}, {"code": "a = [3, 6, 9, 12]\nfor x in a:\n    if x % 6 == 0:\n        a.append(x // 6)\nprint(a)", "opts": ["[3, 6, 9, 12, 1, 2]", "[3, 16, 9, 12, 1, 2]", "[3, 6, 9, 12, 1, 12]", "[3, 6, 9, 12, 2, 1]"], "ans": 0}, {"code": "a = [1, 2, 3, 4, 5, 6]\nb = a[1::2]\nb.reverse()\na[::2] = b\nprint(a)", "opts": ["[6, 2, 6, 4, 2, 6]", "[6, 12, 4, 4, 2, 6]", "[2, 6, 4, 4, 2, 6]", "[6, 2, 4, 4, 2, 6]"], "ans": 3}, {"code": "a = [7, 7, 3, 7]\nc = a.count(7)\nfor i in range(c):\n    a.remove(7)\n    a.append(c - i)\nprint(a)", "opts": ["[13, 3, 2, 1]", "[3, 3, 2, 1]", "[3, 13, 2, 1]", "[3, 3, 2, 3]"], "ans": 1}, {"code": "a = [4, 9, 1]\nb = [a, [a[0]]]\nb[1].append(5)\na.pop(0)\nprint(b)", "opts": ["[[19, 1], [4, 5]]", "[[9, 1], [4, 5]]", "[[9, 1], [5, 5]]", "[[9, 11], [4, 5]]"], "ans": 1}, {"code": "a = [2, 4, 6, 8]\ns = 0\nwhile a:\n    s = s + a.pop(0) - a.pop()\nprint(s, a)", "opts": ["-8 []", "2 []", "-6 []", "-7 []"], "ans": 0}, {"code": "a = [3, 1, 2]\nb = []\nfor i in range(3):\n    b.append(a.index(min(a)))\n    a[a.index(min(a))] = 10\nprint(b, a)", "opts": ["[1, 3, 0] [10, 10, 10]", "[1, 2, 0] [10, 10, 10]", "[1, 2, 0] [10, 10, 9]", "[1, 2, 10] [10, 10, 10]"], "ans": 1}, {"code": "a = [1, 2, 3, 4, 5]\nfor i in range(1, 4):\n    a[i] = a[i - 1] + a[i + 1]\nprint(a)", "opts": ["[1, 4, 8, 12, 5]", "[1, 4, 8, 13, 15]", "[3, 4, 8, 13, 5]", "[1, 4, 8, 13, 5]"], "ans": 3}, {"code": "a = [6, 5, 4, 3, 2, 1]\na.sort()\nb = a[:3]\nb.extend(a[-2:])\nb.pop(2)\nprint(b)", "opts": ["[1, 2, 5, 16]", "[1, 2, 5, 5]", "[1, 2, 5, 6]", "[1, 4, 5, 6]"], "ans": 2}, {"code": "a = [10, 20]\nb = a * 3\nb.remove(20)\nb.pop(1)\nprint(b, b.count(20))", "opts": ["[11, 20, 10, 20] 2", "[10, 20, 10, 20] 2", "[10, 20, 11, 20] 2", "[10, 20, 10, 30] 2"], "ans": 1}, {"code": "a = [2, 5, 7]\nb = []\nfor x in a:\n    b = [x] + b\nb.append(len(b))\nprint(b)", "opts": ["[7, 5, 1, 3]", "[7, 5, 2, 5]", "[7, 5, 2, 3]", "[8, 5, 2, 3]"], "ans": 2}, {"code": "a = [8, 6, 7, 5]\nfor i in range(len(a) - 1):\n    if a[i] > a[i + 1]:\n        a.append(a.pop(i))\nprint(a)", "opts": ["[7, 5, 7, 8]", "[8, 5, 7, 8]", "[6, 5, 7, 18]", "[6, 5, 7, 8]"], "ans": 3}, {"code": "a = [9, 1, 8, 2, 7]\nr = []\nfor i in range(len(a)):\n    if i % 2 == 0:\n        r.insert(0, a[i])\n    else:\n        r.append(a[i])\nprint(r)", "opts": ["[7, 8, 19, 1, 2]", "[7, 8, 10, 1, 2]", "[7, 8, 9, 1, 2]", "[7, 10, 9, 1, 2]"], "ans": 2}, {"code": "a = [5, 10, 15]\nb = a\nb += [20]\nc = a + [25]\nprint(a, c)", "opts": ["[5, 10, 15, 20] [5, 10, 15, 20, 25]", "[5, 20, 15, 20] [5, 10, 15, 20, 25]", "[5, 10, 15, 20] [5, 10, 16, 20, 25]", "[5, 10, 14, 20] [5, 10, 15, 20, 25]"], "ans": 0}, {"code": "a = [1, 4, 9, 16]\nb = []\nwhile a:\n    x = a.pop()\n    if x % 2 == 0:\n        b.insert(0, x)\n    else:\n        b.append(x)\nprint(b)", "opts": ["[4, 16, 9, 0]", "[4, 16, 9, 3]", "[4, 16, 9, 1]", "[5, 16, 9, 1]"], "ans": 2}, {"code": "a = [3, 6, 2, 8]\nm = a[0]\nfor x in a[1:]:\n    if x < m:\n        m = x\na.remove(m)\na.insert(len(a) // 2, m)\nprint(a)", "opts": ["[3, 2, 6, 18]", "[3, 2, 6, 8]", "[2, 2, 6, 8]", "[3, 6, 2, 8]"], "ans": 1}, {"code": "a = [1, 2, 3]\nb = [a[:], a[:], a[:]]\nfor i in range(3):\n    b[i].insert(0, i)\nprint(b[2], len(a))", "opts": ["[4, 1, 2, 3] 3", "[1, 2, 2, 3] 3", "[3, 1, 2, 3] 3", "[2, 1, 2, 3] 3"], "ans": 3}, {"code": "a = [4, 2, 5, 2, 4]\nb = []\nfor x in a:\n    if x not in b:\n        b.append(x)\nb.sort()\nprint(b, len(a) - len(b))", "opts": ["[2, 4, 5] 2", "[2, 4, 5] 4", "[2, 4, 5] 12", "[2, 4, 5] 1"], "ans": 0}, {"code": "a = [2, 3, 4, 5]\nfor i in range(len(a) // 2):\n    a[i], a[-1 - i] = a[-1 - i], a[i]\nprint(a)", "opts": ["[6, 4, 3, 2]", "[5, 6, 3, 2]", "[5, 4, 3, 12]", "[5, 4, 3, 2]"], "ans": 3}, {"code": "a = [1, 5, 3]\nb = a\nb = b + [7]\nb[0] = 9\nprint(a, b)", "opts": ["[1, 5, 3] [9, 5, 3, 7]", "[1, 5, 3] [9, 15, 3, 7]", "[1, 5, 4] [9, 5, 3, 7]", "[1, 5, 3] [9, 5, 3, 8]"], "ans": 0}, {"code": "a = [6, 1, 9, 4, 2]\nt = 0\ni = 0\nwhile i < len(a):\n    if a[i] > 3:\n        t = t + a.pop(i)\n    else:\n        i = i + 1\nprint(t, a)", "opts": ["19 [3, 2]", "19 [1, 12]", "19 [1, 2]", "29 [1, 2]"], "ans": 2}, {"code": "a = [10, 4, 7, 2]\na.sort(reverse=True)\nfor i in range(len(a) - 1):\n    a[i] = a[i] - a[i + 1]\nprint(a)", "opts": ["[2, 3, 2, 2]", "[3, 3, 2, 2]", "[3, 3, 2, 3]", "[3, 3, 2, 1]"], "ans": 1}, {"code": "a = [1, 2]\nfor i in range(4):\n    a.insert(1, a[0] + a[-1])\nprint(a)", "opts": ["[1, 3, 3, 3, 3, 1]", "[1, 2, 3, 3, 3, 2]", "[1, 3, 3, 3, 3, 2]", "[1, 13, 3, 3, 3, 2]"], "ans": 2}, {"code": "a = [5, 4, 3, 2, 1]\nb = sorted(a)\nc = 0\nfor i in range(5):\n    if a[i] != b[i]:\n        c = c + 1\nprint(c, b[::2])", "opts": ["4 [0, 3, 5]", "4 [1, 5, 3]", "4 [1, 3, 5]", "4 [2, 3, 5]"], "ans": 2}, {"code": "a = [3, 5, 7, 9]\nk = len(a)\nwhile k > 0:\n    a.insert(k, a[k - 1] + 1)\n    k = k - 2\nprint(a)", "opts": ["[3, 5, 6, 7, 9, 10]", "[3, 6, 5, 7, 9, 10]", "[5, 3, 6, 7, 9, 10]", "[3, 5, 6, 7, 8, 10]"], "ans": 0}]}];
+var Q=V[0].q;
+var N=0, L="ABCD", cur=0, pick=[], name="", vt="";
+var app=document.getElementById("app");
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function start(){
+  app.innerHTML='<h1>Python тізім тесті</h1><p class="muted">Нұсқаны таңдаңыз. Әр нұсқада 25 сұрақ. Әр сұрақта кодтың нәтижесін таңдаңыз. Нәтиже мен дұрыс жауаптар тест соңында шығады.</p>'+
+  '<div class="card"><label for="nm">Аты-жөніңіз</label><input type="text" id="nm" autocomplete="name" placeholder="Мысалы, Айдос Сейтов"><p class="muted" style="margin:12px 0 16px">Аты нәтиже бетінде көрсетіледі.</p><div class="nav"><button class="btn" id="g0">1-нұсқа</button><button class="btn" id="g1">2-нұсқа</button></div></div>';
+  [0,1].forEach(function(k){document.getElementById("g"+k).onclick=function(){name=document.getElementById("nm").value.trim();Q=V[k].q;vt=V[k].t;N=Q.length;pick=new Array(N).fill(-1);cur=0;show()}});
+}
+function show(){
+  var q=Q[cur], h='<div class="top"><span>Сұрақ '+(cur+1)+' / '+N+'</span><span>Жауап берілді: '+pick.filter(function(x){return x>=0}).length+'</span></div>'+
+  '<div class="bar"><i style="width:'+(cur/N*100)+'%"></i></div><div class="card"><h2>Кодтың нәтижесі қандай?</h2><pre>'+esc(q.code)+'</pre><div class="opts">';
+  q.opts.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'" aria-pressed="'+(pick[cur]===i)+'"><b>'+L[i]+')</b><span>'+esc(o)+'</span></button>'});
+  h+='</div><div class="nav"><button class="btn ghost" id="pv"'+(cur?'':' disabled')+'>Артқа</button><button class="btn" id="nx">'+(cur===N-1?'Аяқтау':'Келесі')+'</button></div></div>';
+  app.innerHTML=h;
+  app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){pick[cur]=+b.dataset.i;show()}});
+  var nx=document.getElementById("nx"); nx.disabled=pick[cur]<0;
+  nx.onclick=function(){cur===N-1?finish():(cur++,show())};
+  document.getElementById("pv").onclick=function(){cur--;show()};
+  window.scrollTo(0,0);
+}
+function finish(){
+  var un=pick.filter(function(x){return x<0}).length;
+  if(un){var f=pick.findIndex(function(x){return x<0});cur=f;show();return}
+  var s=0;Q.forEach(function(q,i){if(pick[i]===q.ans)s++});
+  var pc=Math.round(s/N*100);
+  var h='<h1>Нәтиже ('+vt+')</h1>'+(name?'<p class="muted">'+esc(name)+'</p>':'')+'<div class="card"><div class="score">'+s+' / '+N+'</div><p>Дұрыс жауап: '+pc+'%. Қате жауап: '+(N-s)+'.</p><div class="chips">';
+  Q.forEach(function(q,i){h+='<span class="chip '+(pick[i]===q.ans?'ok':'no')+'">'+(i+1)+'</span>'});
+  h+='</div><p style="margin:16px 0 0"><button class="btn ghost" id="again">Қайта тапсыру</button></p></div><div class="rev">';
+  Q.forEach(function(q,i){
+    var ok=pick[i]===q.ans;
+    h+='<div class="item"><h3>Сұрақ '+(i+1)+' <span class="tag '+(ok?'ok':'no')+'">'+(ok?'Дұрыс':'Қате')+'</span></h3><pre>'+esc(q.code)+'</pre>';
+    if(!ok)h+='<p class="ans r">Сіздің жауабыңыз: '+L[pick[i]]+') '+esc(q.opts[pick[i]])+'</p>';
+    h+='<p class="ans g">Дұрыс жауап: '+L[q.ans]+') '+esc(q.opts[q.ans])+'</p></div>';
+  });
+  h+='</div>';app.innerHTML=h;
+  document.getElementById("again").onclick=start;
+  window.scrollTo(0,0);
+}
+start();
+</script>
+</body></html>
